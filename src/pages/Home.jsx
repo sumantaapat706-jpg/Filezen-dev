@@ -15,6 +15,8 @@ import {
   Hash,
   Info,
   CalendarCheck,
+  FileText,
+  FileType2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ToolCard from '../components/ToolCard';
@@ -131,6 +133,36 @@ const TOOLS_LIST = [
     iconColor: '#9333ea',
     keywords: 'batch bulk multiple process compress number pdf',
   },
+  {
+    id: 'pdf-editor',
+    title: 'Advanced PDF Editor',
+    description: 'Edit existing PDF text, insert images, add watermarks, and configure headers and footers locally.',
+    path: '/pdf-editor',
+    icon: FileText, // Make sure 'FileText' is imported from 'lucide-react' at the top of Home.jsx
+    iconBg: '#e0e7ff',
+    iconColor: '#4f46e5',
+    keywords: 'edit text modify watermark image pdf editor',
+  },
+  {
+  id: 'word-to-pdf',
+  title: 'Word to PDF',
+  description: 'Convert DOCX documents into crisp PDFs while preserving tables, headings, margins, and images.',
+  path: '/word-to-pdf',
+  icon: FileText,
+  iconBg: '#eff6ff',
+  iconColor: '#1d4ed8',
+  keywords: 'word doc docx convert to pdf',
+},
+{
+  id: 'pdf-to-word',
+  title: 'PDF to Word',
+  description: 'Convert native or scanned PDFs into editable Word (.DOCX) documents with built-in OCR.',
+  path: '/pdf-to-word',
+  icon: FileType2,
+  iconBg: '#eef2ff',
+  iconColor: '#4338ca',
+  keywords: 'pdf to word docx ocr editable convert',
+},
 ];
 
 export default function Home() {

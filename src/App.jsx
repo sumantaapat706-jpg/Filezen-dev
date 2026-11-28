@@ -5,6 +5,9 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import './App.css';
+const WordToPDF = lazy(() => import('./pages/WordToPDF'));
+const PDFToWord = lazy(() => import('./pages/PDFToWord'));
+const PDFEditor = lazy(() => import('./pages/PDFEditor'));
 import { Analytics } from '@vercel/analytics/react';
 
 
@@ -70,6 +73,9 @@ export default function App() {
               {/* 👇 Paste your Stage 3 routes right here 👇 */}
   
   <Route path="/batch-processing" element={<BatchProcessing />} />
+  <Route path="/pdf-editor" element={<PDFEditor />} />
+  <Route path="/word-to-pdf" element={<WordToPDF />} />
+<Route path="/pdf-to-word" element={<PDFToWord />} />
             </Routes>
           </Suspense>
         </main>
