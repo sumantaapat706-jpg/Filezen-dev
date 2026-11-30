@@ -1,0 +1,112 @@
+/* src/pages/PDFReorder.css */
+
+.reorder-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: inherit;
+  color: #0c4a6e;
+}
+
+.reorder-back {
+  display: inline-block;
+  color: #0284c7;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  transition: opacity 0.2s ease;
+}
+
+.reorder-back:hover {
+  opacity: 0.75;
+}
+
+.reorder-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: #082f49;
+}
+
+.reorder-desc {
+  font-size: 0.95rem;
+  color: #0369a1;
+  margin-bottom: 1.5rem;
+}
+
+.reorder-upload-area {
+  background: #f0f9ff;
+  border: 2px dashed #38bdf8;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.reorder-upload-area:hover {
+  background: #e0f2fe;
+  border-color: #0284c7;
+}
+
+.reorder-file-input {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: #0c4a6e;
+}
+
+.reorder-file-name {
+  font-weight: 600;
+  color: #0369a1;
+  font-size: 0.9rem;
+}
+
+.reorder-workspace {
+  margin-top: 1.5rem;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px solid #bae6fd;
+  box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.05);
+}
+
+.reorder-instruction {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: #082f49;
+  font-size: 0.95rem;
+}
+
+.reorder-action-btn {
+  width: 100%;
+  background: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.reorder-action-btn:hover {
+  background: #0369a1;
+}
+
+.reorder-action-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.reorder-success-banner {
+  margin-top: 1rem;
+  padding: 12px;
+  background: #e0f2fe;
+  color: #0369a1;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
