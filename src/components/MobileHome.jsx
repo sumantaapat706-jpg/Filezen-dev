@@ -18,12 +18,12 @@ const PRIMARY_TOOLS = [
   // Row 2
   { id: 'merge', label: 'Merge PDFs', icon: '🔗', bg: '#F3E8FF', color: '#7C3AED', path: '/merge-pdf' },
   { id: 'split', label: 'Split PDF', icon: '✂️', bg: '#FFE4E6', color: '#E11D48', path: '/split-pdf' },
-  { id: 'reorder', label: 'Reorder Pages', icon: '📑', bg: '#E0F2FE', color: '#0284C7', path: '/organizer', mode: 'reorder' },
-  { id: 'protect', label: 'Protect PDF', icon: '🔒', bg: '#ECFDF5', color: '#059669', path: '/pdf-editor', mode: 'protect' },
+  { id: 'reorder', label: 'Reorder Pages', icon: '📑', bg: '#E0F2FE', color: '#0284C7', path: '/pdf-reorder' },
+  { id: 'protect', label: 'Protect PDF', icon: '🔒', bg: '#ECFDF5', color: '#059669', path: '/pdf-protect' },
 
   // Row 3
   { id: 'compress', label: 'Compress PDF', icon: '🗜️', bg: '#FFF7ED', color: '#EA580C', path: '/compress-pdf' },
-  { id: 'rotate', label: 'Rotate Pages', icon: '🔄', bg: '#EEF2FF', color: '#4F46E5', path: '/organizer', mode: 'rotate' },
+  { id: 'rotate', label: 'Rotate Pages', icon: '🔄', bg: '#EEF2FF', color: '#4F46E5', path: '/pdf-rotator' },
   { id: 'delete', label: 'Delete Pages', icon: '🗑️', bg: '#FEF2F2', color: '#DC2626', path: '/organizer', mode: 'delete' },
   { id: 'more', label: 'More Tools', icon: '⊞', bg: '#F1F5F9', color: '#334155', isMore: true },
 ];
