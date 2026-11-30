@@ -83,17 +83,17 @@ export default function MobileHome() {
     navigate('/pdf-editor', { state: { selectedFile: file } });
   };
 
-  const handleToolClick = (tool) => {
+    const handleToolClick = (tool) => {
     if (tool.isMore) {
       setIsDrawerOpen(true);
       return;
     }
-    if (tool.mode) {
-      navigate(tool.path, { state: { initialMode: tool.mode } });
-    } else {
-      navigate(tool.path);
+    // If the tool has a specific path (like /pdf-reorder, /pdf-rotator, /pdf-protect), navigate straight to it
+    if (tool.path) {
+      navigate(tool.path, tool.mode ? { state: { initialMode: tool.mode } } : undefined);
     }
   };
+
 
   const handleClearHistory = async () => {
     await clearActivityHistory();
