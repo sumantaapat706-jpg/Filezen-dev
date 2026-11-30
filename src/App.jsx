@@ -9,6 +9,8 @@ const WordToPDF = lazy(() => import('./pages/WordToPDF'));
 const PDFToWord = lazy(() => import('./pages/PDFToWord'));
 const PDFEditor = lazy(() => import('./pages/PDFEditor'));
 // Add these lazy imports near the top of src/App.jsx:
+const PDFDelete = lazy(() => import('./pages/PDFDelete'));
+
 const PDFRotator = lazy(() => import('./pages/PDFRotator'));
 const PDFReorder = lazy(() => import('./pages/PDFReorder'));
 const PDFProtect = lazy(() => import('./pages/PDFProtect'));
@@ -78,6 +80,8 @@ export default function App() {
               <Route path="/pdf-rotator" element={<PDFRotator />} />
               <Route path="/pdf-reorder" element={<PDFReorder />} />
               <Route path="/pdf-protect" element={<PDFProtect />} />
+              <Route path="/pdf-delete" element={<PDFDelete />} />
+
 
               {/* 👇 Paste your Stage 3 routes right here 👇 */}
   
