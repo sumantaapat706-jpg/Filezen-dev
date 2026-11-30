@@ -1,0 +1,131 @@
+/* src/pages/PDFDelete.css */
+
+.delete-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: inherit;
+  color: #7f1d1d;
+}
+
+.delete-back {
+  display: inline-block;
+  color: #dc2626;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  transition: opacity 0.2s ease;
+}
+
+.delete-back:hover {
+  opacity: 0.75;
+}
+
+.delete-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: #450a0a;
+}
+
+.delete-desc {
+  font-size: 0.95rem;
+  color: #b91c1c;
+  margin-bottom: 1.5rem;
+}
+
+.delete-upload-zone {
+  background: #fef2f2;
+  border: 2px dashed #f87171;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.delete-upload-zone:hover {
+  background: #fee2e2;
+  border-color: #dc2626;
+}
+
+.delete-file-input {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: #7f1d1d;
+}
+
+.delete-file-name {
+  font-weight: 600;
+  color: #991b1b;
+  font-size: 0.9rem;
+}
+
+.delete-controls-card {
+  margin-top: 1.5rem;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px solid #fecaca;
+  box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.05);
+}
+
+.delete-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #450a0a;
+  font-size: 0.9rem;
+}
+
+.delete-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid #fca5a5;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  background: #fdfdfd;
+  color: #7f1d1d;
+  box-sizing: border-box;
+}
+
+.delete-input:focus {
+  outline: none;
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.delete-submit-btn {
+  width: 100%;
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.delete-submit-btn:hover {
+  background: #b91c1c;
+}
+
+.delete-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.delete-success-banner {
+  margin-top: 1rem;
+  padding: 12px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
