@@ -1,0 +1,131 @@
+/* src/pages/PDFProtect.css */
+
+.protect-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: inherit;
+  color: #064e3b;
+}
+
+.protect-back {
+  display: inline-block;
+  color: #059669;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  transition: opacity 0.2s ease;
+}
+
+.protect-back:hover {
+  opacity: 0.75;
+}
+
+.protect-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: #022c22;
+}
+
+.protect-desc {
+  font-size: 0.95rem;
+  color: #047857;
+  margin-bottom: 1.5rem;
+}
+
+.protect-upload-card {
+  background: #ecfdf5;
+  border: 2px dashed #34d399;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.protect-upload-card:hover {
+  background: #d1fae5;
+  border-color: #059669;
+}
+
+.protect-file-input {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: #064e3b;
+}
+
+.protect-file-name {
+  font-weight: 600;
+  color: #047857;
+  font-size: 0.9rem;
+}
+
+.protect-form-card {
+  margin-top: 1.5rem;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px solid #a7f3d0;
+  box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.05);
+}
+
+.protect-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #022c22;
+  font-size: 0.9rem;
+}
+
+.protect-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid #6ee7b7;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  background: #fdfdfd;
+  color: #064e3b;
+  box-sizing: border-box;
+}
+
+.protect-input:focus {
+  outline: none;
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+
+.protect-submit-btn {
+  width: 100%;
+  background: #059669;
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.protect-submit-btn:hover {
+  background: #047857;
+}
+
+.protect-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.protect-success-banner {
+  margin-top: 1rem;
+  padding: 12px;
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
