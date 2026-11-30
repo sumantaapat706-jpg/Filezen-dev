@@ -8,6 +8,11 @@ import './App.css';
 const WordToPDF = lazy(() => import('./pages/WordToPDF'));
 const PDFToWord = lazy(() => import('./pages/PDFToWord'));
 const PDFEditor = lazy(() => import('./pages/PDFEditor'));
+// Add these lazy imports near the top of src/App.jsx:
+const PDFRotator = lazy(() => import('./pages/PDFRotator'));
+const PDFReorder = lazy(() => import('./pages/PDFReorder'));
+const PDFProtect = lazy(() => import('./pages/PDFProtect'));
+
 import { Analytics } from '@vercel/analytics/react';
 
 
@@ -69,7 +74,10 @@ export default function App() {
               <Route path="/favorites" element={<ToolComingNext name="Favorites" />} />
               <Route path="/page-numbering" element={<PageNumbering />} />
               <Route path="/document-info" element={<DocumentInfo />} />
-              <Route path="/study-planner" element={<StudyPlanner />} />
+              <Route path="/study-planner" element={<StudyPlanner />} /><Route path="/pdf-rotator" element={<PDFRotator />} />
+<Route path="/pdf-reorder" element={<PDFReorder />} />
+<Route path="/pdf-protect" element={<PDFProtect />} />
+
               {/* 👇 Paste your Stage 3 routes right here 👇 */}
   
   <Route path="/batch-processing" element={<BatchProcessing />} />
