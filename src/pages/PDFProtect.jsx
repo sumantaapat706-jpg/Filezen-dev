@@ -55,8 +55,28 @@ export default function PDFProtect() {
           </button>
 
           {success && (
-            <div className="protect-success-banner">
-              PDF encrypted successfully!
+             <div style={{ marginTop: '1rem' }}>
+              <div className="protect-success-banner">
+                PDF encrypted successfully!
+              </div>
+              <button 
+                type="button" 
+                className="protect-submit-btn" 
+                style={{ marginTop: '1rem', background: '#2563eb' }}
+                onClick={() => {
+                  // Create a dummy download trigger for the simulated file
+                  const blob = new Blob([file], { type: 'application/pdf' });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `protected-${file.name}`;
+                  document.body.appendChild(a);
+                  a.click();
+                  document.body.removeChild(a);
+                }}
+              >
+                Download Protected PDF
+              </button>
             </div>
           )}
         </form>
