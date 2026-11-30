@@ -8,7 +8,6 @@ import {
 } from '../utils/historyDB';
 import './MobileHome.css';
 
-
 const PRIMARY_TOOLS = [
   // Row 1
   { id: 'edit', label: 'Edit PDF', icon: '✏️', bg: '#EFF6FF', color: '#2563EB', path: '/pdf-editor', mode: 'edit' },
@@ -28,6 +27,7 @@ const PRIMARY_TOOLS = [
   { id: 'delete', label: 'Delete Pages', icon: '🗑️', bg: '#FEF2F2', color: '#DC2626', path: '/organizer', mode: 'delete' },
   { id: 'more', label: 'More Tools', icon: '⊞', bg: '#F1F5F9', color: '#334155', isMore: true },
 ];
+
 const MORE_TOOLS = [
   { label: 'Image to PDF', desc: 'Convert JPG & PNG photos into a PDF', icon: '🏞️', bg: '#FEF3C7', path: '/image-to-pdf' },
   { label: 'PDF to JPG', desc: 'Extract PDF pages as high-res images', icon: '📸', bg: '#FCE7F3', path: '/pdf-to-jpg' },
