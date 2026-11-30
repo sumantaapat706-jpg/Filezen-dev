@@ -1,6 +1,8 @@
 // src/pages/PDFProtect.jsx
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import './PDFProtect.css';
+
 
 export default function PDFProtect() {
   const [file, setFile] = useState(null);
