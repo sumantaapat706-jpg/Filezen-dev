@@ -74,9 +74,10 @@ export default function App() {
               <Route path="/favorites" element={<ToolComingNext name="Favorites" />} />
               <Route path="/page-numbering" element={<PageNumbering />} />
               <Route path="/document-info" element={<DocumentInfo />} />
-              <Route path="/study-planner" element={<StudyPlanner />} /><Route path="/pdf-rotator" element={<PDFRotator />} />
-<Route path="/pdf-reorder" element={<PDFReorder />} />
-<Route path="/pdf-protect" element={<PDFProtect />} />
+              <Route path="/study-planner" element={<StudyPlanner />} />
+              <Route path="/pdf-rotator" element={<PDFRotator />} />
+              <Route path="/pdf-reorder" element={<PDFReorder />} />
+              <Route path="/pdf-protect" element={<PDFProtect />} />
 
               {/* 👇 Paste your Stage 3 routes right here 👇 */}
   
