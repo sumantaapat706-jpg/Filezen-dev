@@ -88,7 +88,11 @@ export default function MobileHome() {
       setIsDrawerOpen(true);
       return;
     }
-    navigate(tool.path, tool.mode ? { state: { initialMode: tool.mode } } : undefined);
+    if (tool.mode) {
+      navigate(tool.path, { state: { initialMode: tool.mode } });
+    } else {
+      navigate(tool.path);
+    }
   };
 
   const handleClearHistory = async () => {
@@ -123,7 +127,6 @@ export default function MobileHome() {
 
   return (
     <div className="fz-mobile-shell" onClick={() => openMenuId && setOpenMenuId(null)}>
-      {/* Hidden native file picker */}
       <input
         ref={fileInputRef}
         type="file"
@@ -132,7 +135,7 @@ export default function MobileHome() {
         style={{ display: 'none' }}
       />
 
-      {/* 1. Top Header */}
+      {/* Top Header */}
       <header className="fz-m-header">
         <div className="fz-m-brand" onClick={() => navigate('/')}>
           <div className="fz-m-logo">F</div>
@@ -156,7 +159,7 @@ export default function MobileHome() {
       </header>
 
       <div className="fz-m-scroll-body">
-        {/* 2. Hero Banner */}
+        {/* Hero Banner */}
         <section className="fz-m-hero">
           <div className="fz-m-hero-badge">⚡ 100% Free</div>
           <h1 className="fz-m-hero-title">Advanced PDF Editor</h1>
@@ -165,7 +168,7 @@ export default function MobileHome() {
           </p>
         </section>
 
-        {/* 3. Primary CTA Button */}
+        {/* Primary CTA Button */}
         <section className="fz-m-cta-wrap">
           <button type="button" className="fz-m-primary-btn" onClick={handleOpenPdfClick}>
             <span className="fz-m-primary-btn-main">
@@ -188,7 +191,7 @@ export default function MobileHome() {
           </button>
         </section>
 
-        {/* 4. "What You Can Do?" 4x3 Pastel Grid */}
+        {/* 4x3 Pastel Grid */}
         <section className="fz-m-section">
           <div className="fz-m-section-header">
             <h2>What You Can Do?</h2>
@@ -221,7 +224,7 @@ export default function MobileHome() {
           </div>
         </section>
 
-        {/* 5. Dismissible Quick Tip Banner */}
+        {/* Dismissible Quick Tip Banner */}
         {showTip && (
           <div className="fz-m-tip-banner" role="status">
             <div className="fz-m-tip-content">
@@ -239,7 +242,7 @@ export default function MobileHome() {
           </div>
         )}
 
-        {/* 6. Recent Files List */}
+        {/* Recent Files List */}
         <section className="fz-m-section" id="fz-mobile-recent">
           <div className="fz-m-section-header">
             <h2>Recent Files</h2>
@@ -323,7 +326,7 @@ export default function MobileHome() {
         </section>
       </div>
 
-      {/* 7. Slide-up "More Tools" Bottom Sheet Drawer */}
+      {/* More Tools Drawer */}
       {isDrawerOpen && (
         <div className="fz-m-drawer-backdrop" onClick={() => setIsDrawerOpen(false)}>
           <div
@@ -374,7 +377,7 @@ export default function MobileHome() {
         </div>
       )}
 
-      {/* 8. Fixed Bottom Navigation Bar */}
+      {/* Bottom Navigation */}
       <nav className="fz-m-bottom-nav" aria-label="Mobile Navigation">
         <button
           type="button"
@@ -429,4 +432,5 @@ export default function MobileHome() {
       </nav>
     </div>
   );
-}
+    }
+   
