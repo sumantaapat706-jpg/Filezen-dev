@@ -14,6 +14,7 @@ const PDFDelete = lazy(() => import('./pages/PDFDelete'));
 const PDFRotator = lazy(() => import('./pages/PDFRotator'));
 const PDFReorder = lazy(() => import('./pages/PDFReorder'));
 const PDFProtect = lazy(() => import('./pages/PDFProtect'));
+import PdfToFlashcards from './pages/PdfToFlashcards';
 
 import { Analytics } from '@vercel/analytics/react';
 
@@ -81,6 +82,7 @@ export default function App() {
               <Route path="/pdf-reorder" element={<PDFReorder />} />
               <Route path="/pdf-protect" element={<PDFProtect />} />
               <Route path="/pdf-delete" element={<PDFDelete />} />
+                <Route path="/pdf-to-flashcards" element={<PdfToFlashcards />} />
 
 
               {/* 👇 Paste your Stage 3 routes right here 👇 */}
