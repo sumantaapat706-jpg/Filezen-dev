@@ -1,14 +1,15 @@
 import React, { useState, useRef } from 'react';
-import { Upload, FileText, ArrowLeft, Sparkles, RotateCw, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Upload, FileText, ArrowLeft, Sparkles, RotateCw, ChevronLeft, ChevronRight, AlertTriangle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import * as pdfjsLib from 'pdfjs-dist';
 
-// Configure worker for pdfjs-dist
+// Use exact matching CDN worker version
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
 
 export default function PdfToFlashcards() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [cards, setCards] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -20,6 +21,7 @@ export default function PdfToFlashcards() {
     if (!file) return;
     setFileName(file.name);
     setLoading(true);
+    setErrorMsg('');
 
     try {
       const buffer = await file.arrayBuffer();
@@ -34,7 +36,6 @@ export default function PdfToFlashcards() {
         extractedText += ` ${pageText}`;
       }
 
-      // Generate smart flashcards from extracted sentences/headings
       const sentences = extractedText.split('. ').filter((s) => s.length > 20);
       const generatedCards = sentences.slice(0, 15).map((sentence, idx) => {
         const words = sentence.split(' ');
@@ -46,12 +47,15 @@ export default function PdfToFlashcards() {
         };
       });
 
-      setCards(generatedCards.length > 0 ? generatedCards : [
-        { id: 1, front: "Summary of Document", back: extractedText.slice(0, 300) + "..." }
-      ]);
+      if (generatedCards.length === 0) {
+        throw new Error("No readable text found in this PDF.");
+      }
+
+      setCards(generatedCards);
       setCurrentIndex(0);
     } catch (err) {
       console.error(err);
+      setErrorMsg('Could not read text from this PDF. Make sure it is a text-based PDF (not scanned images).');
     } finally {
       setLoading(false);
     }
@@ -59,7 +63,6 @@ export default function PdfToFlashcards() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-      {/* Header */}
       <header className="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between">
         <button
           onClick={() => navigate('/')}
@@ -73,6 +76,13 @@ export default function PdfToFlashcards() {
       </header>
 
       <main className="flex-1 max-w-3xl w-full mx-auto p-6 flex flex-col items-center justify-center">
+        {errorMsg && (
+          <div className="mb-4 w-full p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            <span>{errorMsg}</span>
+          </div>
+        )}
+
         {cards.length === 0 ? (
           <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center w-full">
             <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -80,7 +90,7 @@ export default function PdfToFlashcards() {
             </div>
             <h2 className="text-xl font-bold text-slate-900 mb-2">Turn Any PDF into Flashcards</h2>
             <p className="text-slate-600 text-sm mb-6">
-              Upload your study notes, textbook chapter, or manual to instantly generate active-recall flashcards using pdfjs-dist.
+              Upload your study notes, textbook chapter, or manual to instantly generate active-recall flashcards.
             </p>
 
             <input
@@ -113,7 +123,6 @@ export default function PdfToFlashcards() {
               </button>
             </div>
 
-            {/* Flashcard Box */}
             <div
               onClick={() => setIsFlipped(!isFlipped)}
               className="w-full h-72 bg-white rounded-2xl shadow-md border border-slate-200 p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-transform hover:shadow-lg relative select-none"
@@ -130,7 +139,6 @@ export default function PdfToFlashcards() {
               </p>
             </div>
 
-            {/* Navigation Controls */}
             <div className="flex items-center gap-4">
               <button
                 disabled={currentIndex === 0}
