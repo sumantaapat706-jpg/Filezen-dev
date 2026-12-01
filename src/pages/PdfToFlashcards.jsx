@@ -1,10 +1,11 @@
 import React, { useState, useRef } from 'react';
 import {
-  Upload, FileText, ArrowLeft, Sparkles, RotateCw,
+  Upload, ArrowLeft, Sparkles, RotateCw,
   ChevronLeft, ChevronRight, Download, AlertTriangle, Shuffle
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import * as pdfjsLib from 'pdfjs-dist';
+import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 
 // Reliable worker setup for Vite + Vercel deployments
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
@@ -12,6 +13,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLi
 export default function PdfToFlashcards() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [cards, setCards] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -38,7 +40,6 @@ export default function PdfToFlashcards() {
         const page = await pdfDoc.getPage(i);
         const textContent = await page.getTextContent();
 
-        // Group text items by vertical Y position so formulas & lines stay intact
         const lineMap = {};
         textContent.items.forEach((item) => {
           const text = (item.str || '').trim();
@@ -68,7 +69,7 @@ export default function PdfToFlashcards() {
 
       let generatedCards = [];
 
-      // Smart pairing for formulas (e.g., "Area of Circle = πr²" or "Term: Definition")
+      // Extract text-based formula & definition pairs
       for (let i = 0; i < allLines.length; i++) {
         const line = allLines[i];
 
@@ -79,7 +80,11 @@ export default function PdfToFlashcards() {
             front: `Formula / Expression: ${lhs.trim()}`,
             back: `${lhs.trim()} = ${rhs.join('=').trim()}`,
           });
-        } else if (line.includes(':') && line.split(':')[0].trim().length > 1 && line.split(':')[1].trim().length > 2) {
+        } else if (
+          line.includes(':') &&
+          line.split(':')[0].trim().length > 1 &&
+          line.split(':')[1].trim().length > 2
+        ) {
           const [term, ...desc] = line.split(':');
           generatedCards.push({
             id: generatedCards.length + 1,
@@ -92,22 +97,33 @@ export default function PdfToFlashcards() {
             front: line,
             back: allLines[i + 1],
           });
-          i++; // consume next line as the answer
+          i++;
         }
       }
 
-      // Limit to top 30 flashcards for clean studying
       generatedCards = generatedCards.slice(0, 30);
 
+      // If scanned/image PDF has no selectable text, render each page as a visual flashcard!
       if (generatedCards.length === 0) {
-        setErrorMsg('This PDF appears to be a scanned image without selectable text. Showing summary card.');
-        generatedCards = [
-          {
-            id: 1,
-            front: `Document: ${file.name}`,
-            back: `Loaded ${pdfDoc.numPages} page(s). Note: Scanned image PDFs require OCR before text cards can be extracted.`,
-          },
-        ];
+        const pageLimit = Math.min(pdfDoc.numPages, 10);
+        for (let p = 1; p <= pageLimit; p++) {
+          const page = await pdfDoc.getPage(p);
+          const viewport = page.getViewport({ scale: 1.2 });
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          const imgDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+
+          generatedCards.push({
+            id: p,
+            front: `Page ${p} of ${pdfDoc.numPages} — Recall the formulas/notes on this page before flipping!`,
+            back: `Page ${p} Reference Sheet`,
+            image: imgDataUrl,
+          });
+        }
       }
 
       setCards(generatedCards);
@@ -115,15 +131,7 @@ export default function PdfToFlashcards() {
       setIsFlipped(false);
     } catch (err) {
       console.error('PDF parsing error:', err);
-      setErrorMsg('Worker could not load external script; loaded document metadata instead.');
-      setCards([
-        {
-          id: 1,
-          front: `File: ${file.name}`,
-          back: 'PDF uploaded successfully. Try a text-based PDF for automatic term extraction.',
-        },
-      ]);
-      setCurrentIndex(0);
+      setErrorMsg('Could not parse this PDF. Please check if the file is password-protected.');
     } finally {
       setLoading(false);
       e.target.value = '';
@@ -138,17 +146,102 @@ export default function PdfToFlashcards() {
     setIsFlipped(false);
   };
 
-  const handleDownloadTxt = () => {
-    const content = cards
-      .map((c, i) => `Card ${i + 1}\nQ: ${c.front}\nA: ${c.back}\n-------------------`)
-      .join('\n\n');
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${fileName.replace(/\.pdf$/i, '') || 'study'}-flashcards.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
+  // Generate a clean, printable PDF Flashcard Deck using pdf-lib
+  const handleDownloadPdf = async () => {
+    if (cards.length === 0) return;
+    setDownloading(true);
+
+    try {
+      const outPdf = await PDFDocument.create();
+      const boldFont = await outPdf.embedFont(StandardFonts.HelveticaBold);
+      const regularFont = await outPdf.embedFont(StandardFonts.Helvetica);
+
+      // Helper to remove unsupported Unicode glyphs for WinAnsi standard fonts
+      const sanitize = (str) =>
+        (str || '').replace(/[^\x20-\x7E]/g, ' ').replace(/\s+/g, ' ').trim();
+
+      let page = outPdf.addPage([595, 842]); // A4
+      let y = 790;
+
+      page.drawText(sanitize(`Flashcards Deck: ${fileName}`), {
+        x: 40,
+        y,
+        size: 16,
+        font: boldFont,
+        color: rgb(0.11, 0.23, 0.54),
+      });
+      y -= 30;
+
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+
+        if (y < 140) {
+          page = outPdf.addPage([595, 842]);
+          y = 790;
+        }
+
+        // Card border box
+        page.drawRectangle({
+          x: 40,
+          y: y - 95,
+          width: 515,
+          height: 105,
+          borderColor: rgb(0.8, 0.84, 0.9),
+          borderWidth: 1,
+          color: rgb(0.98, 0.99, 1),
+        });
+
+        page.drawText(sanitize(`Card ${i + 1} - Question:`), {
+          x: 52,
+          y: y - 12,
+          size: 10,
+          font: boldFont,
+          color: rgb(0.15, 0.38, 0.92),
+        });
+
+        page.drawText(sanitize(card.front).slice(0, 85), {
+          x: 52,
+          y: y - 28,
+          size: 11,
+          font: regularFont,
+          color: rgb(0.1, 0.1, 0.12),
+        });
+
+        page.drawText(sanitize(`Answer:`), {
+          x: 52,
+          y: y - 50,
+          size: 10,
+          font: boldFont,
+          color: rgb(0.05, 0.55, 0.35),
+        });
+
+        page.drawText(sanitize(card.back).slice(0, 85), {
+          x: 52,
+          y: y - 66,
+          size: 11,
+          font: regularFont,
+          color: rgb(0.2, 0.22, 0.25),
+        });
+
+        y -= 120;
+      }
+
+      const pdfBytes = await outPdf.save();
+      const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${fileName.replace(/\.pdf$/i, '') || 'study'}-flashcards.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      console.error('PDF export error:', err);
+      setErrorMsg('Failed to generate downloadable PDF.');
+    } finally {
+      setDownloading(false);
+    }
   };
 
   return (
@@ -169,11 +262,12 @@ export default function PdfToFlashcards() {
 
         {cards.length > 0 ? (
           <button
-            onClick={handleDownloadTxt}
+            onClick={handleDownloadPdf}
+            disabled={downloading}
             className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 shadow-sm transition shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>Download</span>
+            <span>{downloading ? 'Saving...' : 'Download PDF'}</span>
           </button>
         ) : (
           <div className="w-16" />
@@ -214,7 +308,7 @@ export default function PdfToFlashcards() {
               className="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl shadow-sm transition flex items-center justify-center gap-2 mx-auto text-sm"
             >
               <Upload className="w-4 h-4" />
-              <span>{loading ? 'Extracting Flashcards...' : 'Select PDF File'}</span>
+              <span>{loading ? 'Creating Flashcards...' : 'Select PDF File'}</span>
             </button>
           </div>
         ) : (
@@ -247,7 +341,7 @@ export default function PdfToFlashcards() {
             {/* Interactive Flip Card */}
             <div
               onClick={() => setIsFlipped(!isFlipped)}
-              className={`w-full min-h-[260px] rounded-2xl shadow-md border p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-all relative select-none ${
+              className={`w-full min-h-[280px] rounded-2xl shadow-md border p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-all relative select-none ${
                 isFlipped
                   ? 'bg-blue-50/40 border-blue-200'
                   : 'bg-white border-slate-200 hover:shadow-lg'
@@ -266,47 +360,61 @@ export default function PdfToFlashcards() {
                 <RotateCw className="w-3.5 h-3.5" /> Tap to flip
               </span>
 
-              <p className="text-base sm:text-lg font-medium text-slate-800 max-w-lg mt-4 break-words">
-                {isFlipped ? cards[currentIndex].back : cards[currentIndex].front}
-              </p>
+              {isFlipped && cards[currentIndex].image ? (
+                <div className="mt-6 flex flex-col items-center gap-2 w-full">
+                  <img
+                    src={cards[currentIndex].image}
+                    alt={cards[currentIndex].back}
+                    className="max-h-64 w-auto rounded-lg border border-slate-200 shadow-xs object-contain"
+                  />
+                  <span className="text-xs text-slate-500">{cards[currentIndex].back}</span>
+                </div>
+              ) : (
+                <p className="text-base sm:text-lg font-medium text-slate-800 max-w-lg mt-4 break-words">
+                  {isFlipped ? cards[currentIndex].back : cards[currentIndex].front}
+                </p>
+              )}
             </div>
 
             {/* Bottom Controls */}
-            <div className="flex items-center justify-between w-full pt-1">
-              <div className="flex items-center gap-3 mx-auto">
-                <button
-                  disabled={currentIndex === 0}
-                  onClick={() => {
-                    setIsFlipped(false);
-                    setCurrentIndex((c) => c - 1);
-                  }}
-                  className="p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 disabled:opacity-40 shadow-xs"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-semibold text-slate-700 min-w-[60px] text-center">
-                  {currentIndex + 1} / {cards.length}
-                </span>
-                <button
-                  disabled={currentIndex === cards.length - 1}
-                  onClick={() => {
-                    setIsFlipped(false);
-                    setCurrentIndex((c) => c + 1);
-                  }}
-                  className="p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 disabled:opacity-40 shadow-xs"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
+            <div className="flex items-center justify-center gap-3 w-full pt-1">
+              <button
+                disabled={currentIndex === 0}
+                onClick={() => {
+                  setIsFlipped(false);
+                  setCurrentIndex((c) => c - 1);
+                }}
+                className="p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 disabled:opacity-40 shadow-xs"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <span className="text-xs font-semibold text-slate-700 min-w-[60px] text-center">
+                {currentIndex + 1} / {cards.length}
+              </span>
+              <button
+                disabled={currentIndex === cards.length - 1}
+                onClick={() => {
+                  setIsFlipped(false);
+                  setCurrentIndex((c) => c + 1);
+                }}
+                className="p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 disabled:opacity-40 shadow-xs"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
 
             {/* Download Deck Full Button */}
             <button
-              onClick={handleDownloadTxt}
+              onClick={handleDownloadPdf}
+              disabled={downloading}
               className="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-medium flex items-center justify-center gap-2 transition shadow-sm"
             >
               <Download className="w-4 h-4" />
-              <span>Download All {cards.length} Flashcards (.txt)</span>
+              <span>
+                {downloading
+                  ? 'Building PDF Study Sheet...'
+                  : `Download All ${cards.length} Flashcards (.pdf)`}
+              </span>
             </button>
           </div>
         )}
