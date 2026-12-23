@@ -1,8 +1,6 @@
 // src/components/MobileHome.jsx
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {  Sparkles } from 'lucide-react';
-
 import {
   getRecentActivity,
   clearActivityHistory,
@@ -27,10 +25,10 @@ const PRIMARY_TOOLS = [
   { id: 'compress', label: 'Compress PDF', icon: '🗜️', bg: '#FFF7ED', color: '#EA580C', path: '/compress-pdf' },
   { id: 'rotate', label: 'Rotate Pages', icon: '🔄', bg: '#EEF2FF', color: '#4F46E5', path: '/pdf-rotator' },
   { id: 'delete', label: 'Delete Pages', icon: '🗑️', bg: '#FEF2F2', color: '#DC2626', path: '/pdf-delete' },
-{ id: 'flashcards', label: 'PDF to Flashcards', icon: '✨', bg: '#EEF2FF', color: '#4F46E5', path: '/pdf-to-flashcards' },
-  
+  { id: 'flashcards', label: 'PDF to Flashcards', icon: '✨', bg: '#EEF2FF', color: '#4F46E5', path: '/pdf-to-flashcards' },
+
+  // Row 4
   { id: 'converters', label: 'Converters', icon: '🔄', bg: '#EFF6FF', color: '#2563EB', path: '/converters' },
-  
   { id: 'more', label: 'More Tools', icon: '⊞', bg: '#F1F5F9', color: '#334155', isMore: true },
 ];
 
@@ -89,17 +87,15 @@ export default function MobileHome() {
     navigate('/pdf-editor', { state: { selectedFile: file } });
   };
 
-    const handleToolClick = (tool) => {
+  const handleToolClick = (tool) => {
     if (tool.isMore) {
       setIsDrawerOpen(true);
       return;
     }
-    // If the tool has a specific path (like /pdf-reorder, /pdf-rotator, /pdf-protect), navigate straight to it
     if (tool.path) {
       navigate(tool.path, tool.mode ? { state: { initialMode: tool.mode } } : undefined);
     }
   };
-
 
   const handleClearHistory = async () => {
     await clearActivityHistory();
@@ -197,7 +193,7 @@ export default function MobileHome() {
           </button>
         </section>
 
-        {/* 4x3 Pastel Grid */}
+        {/* Pastel Grid */}
         <section className="fz-m-section">
           <div className="fz-m-section-header">
             <h2>What You Can Do?</h2>
@@ -438,5 +434,4 @@ export default function MobileHome() {
       </nav>
     </div>
   );
-    }
-   
+}
