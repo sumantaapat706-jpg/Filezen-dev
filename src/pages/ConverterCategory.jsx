@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import * as Icons from 'lucide-react';
-import { CONVERTER_CATEGORIES } from '../data/convertersData';
+import { CONVERTER_CATEGORIES } from '../convertersData';
 
 export default function ConverterCategory() {
   const { categoryId } = useParams();
