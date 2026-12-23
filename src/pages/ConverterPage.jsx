@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft, Upload, Download, CheckCircle2, AlertTriangle, RefreshCw, File as FileIcon
 } from 'lucide-react';
-import { CONVERTER_CATEGORIES } from '../data/convertersData';
+import { CONVERTER_CATEGORIES } from '../convertersData';
 import { runConversion } from '../utils/converterEngine';
 
 export default function ConverterPage() {
