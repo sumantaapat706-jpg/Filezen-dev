@@ -5,6 +5,15 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import './App.css';
+import Converters from './pages/Converters';
+import ConverterCategory from './pages/ConverterCategory';
+import ConverterPage from './pages/ConverterPage';
+
+// Add alongside your existing routes:
+<Route path="/converters" element={<Converters />} />
+<Route path="/converters/:categoryId" element={<ConverterCategory />} />
+<Route path="/converters/:categoryId/:slug" element={<ConverterPage />} />
+
 const WordToPDF = lazy(() => import('./pages/WordToPDF'));
 const PDFToWord = lazy(() => import('./pages/PDFToWord'));
 const PDFEditor = lazy(() => import('./pages/PDFEditor'));
