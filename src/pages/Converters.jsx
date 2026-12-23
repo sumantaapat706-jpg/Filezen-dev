@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import * as Icons from 'lucide-react';
-import { CONVERTER_CATEGORIES, POPULAR_CONVERTERS } from '../data/convertersData';
+import { CONVERTER_CATEGORIES, POPULAR_CONVERTERS } from '../convertersData';
 
 export default function Converters() {
   const navigate = useNavigate();
