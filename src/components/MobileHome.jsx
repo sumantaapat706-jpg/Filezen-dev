@@ -29,6 +29,7 @@ const PRIMARY_TOOLS = [
   { id: 'delete', label: 'Delete Pages', icon: '🗑️', bg: '#FEF2F2', color: '#DC2626', path: '/pdf-delete' },
 { id: 'flashcards', label: 'PDF to Flashcards', icon: '✨', bg: '#EEF2FF', color: '#4F46E5', path: '/pdf-to-flashcards' },
   
+  { id: 'converters', label: 'Converters', icon: '🔄', bg: '#EFF6FF', color: '#2563EB', path: '/converters' },
   
   { id: 'more', label: 'More Tools', icon: '⊞', bg: '#F1F5F9', color: '#334155', isMore: true },
 ];
