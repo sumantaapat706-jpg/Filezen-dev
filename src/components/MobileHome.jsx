@@ -25,7 +25,7 @@ const PRIMARY_TOOLS = [
   { id: 'compress', label: 'Compress PDF', icon: '🗜️', bg: '#FFF7ED', color: '#EA580C', path: '/compress-pdf' },
   { id: 'rotate', label: 'Rotate Pages', icon: '🔄', bg: '#EEF2FF', color: '#4F46E5', path: '/pdf-rotator' },
   { id: 'delete', label: 'Delete Pages', icon: '🗑️', bg: '#FEF2F2', color: '#DC2626', path: '/pdf-delete' },
-  { id: 'flashcards', label: 'Study Deck', icon: '✨', bg: '#EEF2FF', color: '#4F46E5', path: '/pdf-to-flashcards' },
+  
 
   // Row 4
   { id: 'converters', label: 'Converters', icon: '🔄', bg: '#EFF6FF', color: '#2563EB', path: '/converters' },
@@ -145,7 +145,6 @@ export default function MobileHome() {
     if (lower.includes('compress')) return '/compress-pdf';
     if (lower.includes('organ')) return '/organizer';
     if (lower.includes('scan')) return '/scanner';
-    if (lower.includes('flashcard') || lower.includes('study deck')) return '/pdf-to-flashcards';
     if (lower.includes('word to pdf')) return '/word-to-pdf';
     if (lower.includes('pdf to word')) return '/pdf-to-word';
     if (lower.includes('jpg')) return '/pdf-to-jpg';
