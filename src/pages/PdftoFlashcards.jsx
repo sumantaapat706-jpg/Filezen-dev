@@ -7,10 +7,13 @@ import { useNavigate } from 'react-router-dom';
 import * as pdfjsLib from 'pdfjs-dist';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 
-// Reliable worker setup for Vite + Vercel deployments
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+// Reliable local worker setup for Vite + Vercel deployments
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
+  'pdfjs-dist/build/pdf.worker.min.mjs',
+  import.meta.url
+).toString();
 
-export default function PdfToFlashcards() {
+export default function PdftoFlashcards() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -103,7 +106,7 @@ export default function PdfToFlashcards() {
 
       generatedCards = generatedCards.slice(0, 30);
 
-      // If scanned/image PDF has no selectable text, render each page as a visual flashcard!
+      // If scanned/image PDF has no selectable text, render each page as a visual flashcard
       if (generatedCards.length === 0) {
         const pageLimit = Math.min(pdfDoc.numPages, 10);
         for (let p = 1; p <= pageLimit; p++) {
