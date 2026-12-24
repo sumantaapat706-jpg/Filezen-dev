@@ -25,7 +25,7 @@ const PRIMARY_TOOLS = [
   { id: 'compress', label: 'Compress PDF', icon: '🗜️', bg: '#FFF7ED', color: '#EA580C', path: '/compress-pdf' },
   { id: 'rotate', label: 'Rotate Pages', icon: '🔄', bg: '#EEF2FF', color: '#4F46E5', path: '/pdf-rotator' },
   { id: 'delete', label: 'Delete Pages', icon: '🗑️', bg: '#FEF2F2', color: '#DC2626', path: '/pdf-delete' },
-  { id: 'flashcards', label: 'PDF to Flashcards', icon: '✨', bg: '#EEF2FF', color: '#4F46E5', path: '/pdf-to-flashcards' },
+  { id: 'flashcards', label: 'Study Deck', icon: '✨', bg: '#EEF2FF', color: '#4F46E5', path: '/pdf-to-flashcards' },
 
   // Row 4
   { id: 'converters', label: 'Converters', icon: '🔄', bg: '#EFF6FF', color: '#2563EB', path: '/converters' },
@@ -45,13 +45,19 @@ const MORE_TOOLS = [
   { label: 'PDF to Word', desc: 'Turn PDFs into editable Word files', icon: '📝', bg: '#E0E7FF', path: '/pdf-to-word' },
 ];
 
+function getInitialTipVisibility() {
+  try {
+    return localStorage.getItem('fz_mobile_tip_dismissed') !== 'true';
+  } catch {
+    return true;
+  }
+}
+
 export default function MobileHome() {
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
 
-  const [showTip, setShowTip] = useState(() => {
-    return localStorage.getItem('fz_mobile_tip_dismissed') !== 'true';
-  });
+  const [showTip, setShowTip] = useState(getInitialTipVisibility);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [recentFiles, setRecentFiles] = useState([]);
   const [openMenuId, setOpenMenuId] = useState(null);
@@ -62,13 +68,22 @@ export default function MobileHome() {
   }, []);
 
   async function loadRecentFiles() {
-    const items = await getRecentActivity(6);
-    setRecentFiles(items);
+    try {
+      const items = await getRecentActivity(6);
+      setRecentFiles(Array.isArray(items) ? items : []);
+    } catch (err) {
+      console.error('Failed to load recent files:', err);
+      setRecentFiles([]);
+    }
   }
 
   const handleDismissTip = () => {
     setShowTip(false);
-    localStorage.setItem('fz_mobile_tip_dismissed', 'true');
+    try {
+      localStorage.setItem('fz_mobile_tip_dismissed', 'true');
+    } catch {
+      // Ignore storage errors in private mode
+    }
   };
 
   const handleOpenPdfClick = () => {
@@ -83,7 +98,13 @@ export default function MobileHome() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    await logActivity('PDF Editor', file.name, `${(file.size / 1024).toFixed(1)} KB`);
+    try {
+      await logActivity('PDF Editor', file.name, `${(file.size / 1024).toFixed(1)} KB`);
+    } catch (err) {
+      console.error('Failed to log activity:', err);
+    }
+
+    e.target.value = '';
     navigate('/pdf-editor', { state: { selectedFile: file } });
   };
 
@@ -98,7 +119,11 @@ export default function MobileHome() {
   };
 
   const handleClearHistory = async () => {
-    await clearActivityHistory();
+    try {
+      await clearActivityHistory();
+    } catch (err) {
+      console.error('Failed to clear history:', err);
+    }
     setRecentFiles([]);
     setOpenMenuId(null);
   };
@@ -106,7 +131,7 @@ export default function MobileHome() {
   const formatRelativeTime = (isoString) => {
     if (!isoString) return 'Recently';
     const diffMins = Math.floor((Date.now() - new Date(isoString).getTime()) / 60000);
-    if (diffMins < 1) return 'Just now';
+    if (Number.isNaN(diffMins) || diffMins < 1) return 'Just now';
     if (diffMins < 60) return `${diffMins}m ago`;
     const diffHrs = Math.floor(diffMins / 60);
     if (diffHrs < 24) return `${diffHrs}h ago`;
@@ -120,6 +145,7 @@ export default function MobileHome() {
     if (lower.includes('compress')) return '/compress-pdf';
     if (lower.includes('organ')) return '/organizer';
     if (lower.includes('scan')) return '/scanner';
+    if (lower.includes('flashcard') || lower.includes('study deck')) return '/pdf-to-flashcards';
     if (lower.includes('word to pdf')) return '/word-to-pdf';
     if (lower.includes('pdf to word')) return '/pdf-to-word';
     if (lower.includes('jpg')) return '/pdf-to-jpg';
