@@ -1,4 +1,3 @@
-// src/components/MobileHome.jsx
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -25,10 +24,9 @@ const PRIMARY_TOOLS = [
   { id: 'compress', label: 'Compress PDF', icon: '🗜️', bg: '#FFF7ED', color: '#EA580C', path: '/compress-pdf' },
   { id: 'rotate', label: 'Rotate Pages', icon: '🔄', bg: '#EEF2FF', color: '#4F46E5', path: '/pdf-rotator' },
   { id: 'delete', label: 'Delete Pages', icon: '🗑️', bg: '#FEF2F2', color: '#DC2626', path: '/pdf-delete' },
-  
+  { id: 'converters', label: 'Converters', icon: '🔄', bg: '#EFF6FF', color: '#2563EB', path: '/converters' },
 
   // Row 4
-  { id: 'converters', label: 'Converters', icon: '🔄', bg: '#EFF6FF', color: '#2563EB', path: '/converters' },
   { id: 'more', label: 'More Tools', icon: '⊞', bg: '#F1F5F9', color: '#334155', isMore: true },
 ];
 
