@@ -1,33 +1,23 @@
 // src/App.jsx
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import './App.css';
 import Converters from './pages/Converters';
 import ConverterCategory from './pages/ConverterCategory';
 import ConverterPage from './pages/ConverterPage';
-
-// Add alongside your existing routes:
-<Route path="/converters" element={<Converters />} />
-<Route path="/converters/:categoryId" element={<ConverterCategory />} />
-<Route path="/converters/:categoryId/:slug" element={<ConverterPage />} />
+import PdftoFlashcards from './pages/PdftoFlashcards';
+import './App.css';
 
 const WordToPDF = lazy(() => import('./pages/WordToPDF'));
 const PDFToWord = lazy(() => import('./pages/PDFToWord'));
 const PDFEditor = lazy(() => import('./pages/PDFEditor'));
-// Add these lazy imports near the top of src/App.jsx:
 const PDFDelete = lazy(() => import('./pages/PDFDelete'));
-
 const PDFRotator = lazy(() => import('./pages/PDFRotator'));
 const PDFReorder = lazy(() => import('./pages/PDFReorder'));
 const PDFProtect = lazy(() => import('./pages/PDFProtect'));
-import PdfToFlashcards from './pages/PdfToFlashcards';
-
-import { Analytics } from '@vercel/analytics/react';
-
-
 const AdvancedCompression = lazy(() => import('./pages/AdvancedCompression.jsx'));
 const BatchProcessing = lazy(() => import('./pages/BatchProcessing'));
 const PDFToJPG = lazy(() => import('./pages/PDFToJPG'));
@@ -37,6 +27,7 @@ const SplitPDF = lazy(() => import('./pages/SplitPDF'));
 const DocumentInfo = lazy(() => import('./pages/DocumentInfo'));
 const StudyPlanner = lazy(() => import('./pages/StudyPlanner'));
 const Scanner = lazy(() => import('./pages/Scanner'));
+
 // Stage 1 Pages
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
@@ -51,7 +42,10 @@ function ToolComingNext({ name }) {
     <div className="info-container" style={{ textAlign: 'center', padding: '4rem 1rem' }}>
       <h1 className="text-2xl font-bold text-slate-800 mb-2">{name}</h1>
       <p className="text-slate-500 mb-6">This productivity module is ready for integration.</p>
-      <Link to="/" className="inline-block px-5 py-2.5 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition-colors">
+      <Link
+        to="/"
+        className="inline-block px-5 py-2.5 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition-colors"
+      >
         &larr; Back to Dashboard
       </Link>
     </div>
@@ -71,13 +65,17 @@ export default function App() {
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
 
+              {/* Converters */}
+              <Route path="/converters" element={<Converters />} />
+              <Route path="/converters/:categoryId" element={<ConverterCategory />} />
+              <Route path="/converters/:categoryId/:slug" element={<ConverterPage />} />
+
               {/* Stage 1 PDF Tools */}
               <Route path="/merge-pdf" element={<MergePDF />} />
               <Route path="/split-pdf" element={<SplitPDF />} />
               <Route path="/image-to-pdf" element={<ImageToPDF />} />
-              
-              <Route path="/compress-pdf" element={<AdvancedCompression/>} />
-             <Route path="/pdf-to-jpg" element={<PDFToJPG />} />
+              <Route path="/compress-pdf" element={<AdvancedCompression />} />
+              <Route path="/pdf-to-jpg" element={<PDFToJPG />} />
 
               {/* Stage 2 Productivity Features */}
               <Route path="/organizer" element={<Organizer />} />
@@ -91,15 +89,13 @@ export default function App() {
               <Route path="/pdf-reorder" element={<PDFReorder />} />
               <Route path="/pdf-protect" element={<PDFProtect />} />
               <Route path="/pdf-delete" element={<PDFDelete />} />
-                <Route path="/pdf-to-flashcards" element={<PdfToFlashcards />} />
+              <Route path="/pdf-to-flashcards" element={<PdftoFlashcards />} />
 
-
-              {/* 👇 Paste your Stage 3 routes right here 👇 */}
-  
-  <Route path="/batch-processing" element={<BatchProcessing />} />
-  <Route path="/pdf-editor" element={<PDFEditor />} />
-  <Route path="/word-to-pdf" element={<WordToPDF />} />
-<Route path="/pdf-to-word" element={<PDFToWord />} />
+              {/* Stage 3 Routes */}
+              <Route path="/batch-processing" element={<BatchProcessing />} />
+              <Route path="/pdf-editor" element={<PDFEditor />} />
+              <Route path="/word-to-pdf" element={<WordToPDF />} />
+              <Route path="/pdf-to-word" element={<PDFToWord />} />
             </Routes>
           </Suspense>
         </main>
