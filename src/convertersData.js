@@ -182,4 +182,3 @@ export const POPULAR_CONVERTERS = [
   { categoryId: 'pdf', slug: 'pdf-to-txt', label: 'PDF to TXT' },
   { categoryId: 'data', slug: 'json-to-csv', label: 'JSON to CSV' },
 ];
-
