@@ -8,9 +8,9 @@ import Home from './pages/Home';
 import Converters from './pages/Converters';
 import ConverterCategory from './pages/ConverterCategory';
 import ConverterPage from './pages/ConverterPage';
-import PdftoFlashcards from './pages/PdftoFlashcards.jsx';
 import './App.css';
 
+const PdftoFlashcards = lazy(() => import('./pages/PdftoFlashcards.jsx'));
 const WordToPDF = lazy(() => import('./pages/WordToPDF'));
 const PDFToWord = lazy(() => import('./pages/PDFToWord'));
 const PDFEditor = lazy(() => import('./pages/PDFEditor'));
@@ -36,7 +36,6 @@ const ImageToPDF = lazy(() => import('./pages/ImageToPDF'));
 // Stage 2 Productivity Pages
 const Organizer = lazy(() => import('./pages/Organizer'));
 
-// Placeholder for upcoming Stage 2 features
 function ToolComingNext({ name }) {
   return (
     <div className="info-container" style={{ textAlign: 'center', padding: '4rem 1rem' }}>
@@ -52,6 +51,36 @@ function ToolComingNext({ name }) {
   );
 }
 
+const APP_ROUTES = [
+  { path: '/', element: <Home /> },
+  { path: '/about', element: <About /> },
+  { path: '/contact', element: <Contact /> },
+  { path: '/converters', element: <Converters /> },
+  { path: '/converters/:categoryId', element: <ConverterCategory /> },
+  { path: '/converters/:categoryId/:slug', element: <ConverterPage /> },
+  { path: '/merge-pdf', element: <MergePDF /> },
+  { path: '/split-pdf', element: <SplitPDF /> },
+  { path: '/image-to-pdf', element: <ImageToPDF /> },
+  { path: '/compress-pdf', element: <AdvancedCompression /> },
+  { path: '/pdf-to-jpg', element: <PDFToJPG /> },
+  { path: '/organizer', element: <Organizer /> },
+  { path: '/scanner', element: <Scanner /> },
+  { path: '/recent-files', element: <ToolComingNext name="Recent Files" /> },
+  { path: '/favorites', element: <ToolComingNext name="Favorites" /> },
+  { path: '/page-numbering', element: <PageNumbering /> },
+  { path: '/document-info', element: <DocumentInfo /> },
+  { path: '/study-planner', element: <StudyPlanner /> },
+  { path: '/pdf-rotator', element: <PDFRotator /> },
+  { path: '/pdf-reorder', element: <PDFReorder /> },
+  { path: '/pdf-protect', element: <PDFProtect /> },
+  { path: '/pdf-delete', element: <PDFDelete /> },
+  { path: '/pdf-to-flashcards', element: <PdftoFlashcards /> },
+  { path: '/batch-processing', element: <BatchProcessing /> },
+  { path: '/pdf-editor', element: <PDFEditor /> },
+  { path: '/word-to-pdf', element: <WordToPDF /> },
+  { path: '/pdf-to-word', element: <PDFToWord /> },
+];
+
 export default function App() {
   return (
     <Router>
@@ -60,42 +89,9 @@ export default function App() {
         <main className="main-content">
           <Suspense fallback={<div style={{ padding: '3rem', textAlign: 'center' }}>Loading Filezen...</div>}>
             <Routes>
-              {/* General Navigation */}
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-
-              {/* Converters */}
-              <Route path="/converters" element={<Converters />} />
-              <Route path="/converters/:categoryId" element={<ConverterCategory />} />
-              <Route path="/converters/:categoryId/:slug" element={<ConverterPage />} />
-
-              {/* Stage 1 PDF Tools */}
-              <Route path="/merge-pdf" element={<MergePDF />} />
-              <Route path="/split-pdf" element={<SplitPDF />} />
-              <Route path="/image-to-pdf" element={<ImageToPDF />} />
-              <Route path="/compress-pdf" element={<AdvancedCompression />} />
-              <Route path="/pdf-to-jpg" element={<PDFToJPG />} />
-
-              {/* Stage 2 Productivity Features */}
-              <Route path="/organizer" element={<Organizer />} />
-              <Route path="/scanner" element={<Scanner />} />
-              <Route path="/recent-files" element={<ToolComingNext name="Recent Files" />} />
-              <Route path="/favorites" element={<ToolComingNext name="Favorites" />} />
-              <Route path="/page-numbering" element={<PageNumbering />} />
-              <Route path="/document-info" element={<DocumentInfo />} />
-              <Route path="/study-planner" element={<StudyPlanner />} />
-              <Route path="/pdf-rotator" element={<PDFRotator />} />
-              <Route path="/pdf-reorder" element={<PDFReorder />} />
-              <Route path="/pdf-protect" element={<PDFProtect />} />
-              <Route path="/pdf-delete" element={<PDFDelete />} />
-              <Route path="/pdf-to-flashcards" element={<PdftoFlashcards />} />
-
-              {/* Stage 3 Routes */}
-              <Route path="/batch-processing" element={<BatchProcessing />} />
-              <Route path="/pdf-editor" element={<PDFEditor />} />
-              <Route path="/word-to-pdf" element={<WordToPDF />} />
-              <Route path="/pdf-to-word" element={<PDFToWord />} />
+              {APP_ROUTES.map(({ path, element }) => (
+                <Route key={path} path={path} element={element} />
+              ))}
             </Routes>
           </Suspense>
         </main>
