@@ -10,7 +10,7 @@ import ConverterCategory from './pages/ConverterCategory';
 import ConverterPage from './pages/ConverterPage';
 import './App.css';
 
-const StudyDeckMaker = lazy(() => import('./pages/StudyDeckMaker.jsx'));
+const StudyDeckMaker = lazy(() => import('./pages/StudyDeckMaker'));
 const WordToPDF = lazy(() => import('./pages/WordToPDF'));
 const PDFToWord = lazy(() => import('./pages/PDFToWord'));
 const PDFEditor = lazy(() => import('./pages/PDFEditor'));
