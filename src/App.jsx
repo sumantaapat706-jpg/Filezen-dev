@@ -8,7 +8,7 @@ import Home from './pages/Home';
 import Converters from './pages/Converters';
 import ConverterCategory from './pages/ConverterCategory';
 import ConverterPage from './pages/ConverterPage';
-import PdftoFlashcards from './pages/PdftoFlashcards';
+import PdftoFlashcards from './pages/PdftoFlashcards.jsx';
 import './App.css';
 
 const WordToPDF = lazy(() => import('./pages/WordToPDF'));
