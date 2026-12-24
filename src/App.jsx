@@ -10,7 +10,6 @@ import ConverterCategory from './pages/ConverterCategory';
 import ConverterPage from './pages/ConverterPage';
 import './App.css';
 
-const StudyDeckMaker = lazy(() => import('./pages/StudyDeckMaker'));
 const WordToPDF = lazy(() => import('./pages/WordToPDF'));
 const PDFToWord = lazy(() => import('./pages/PDFToWord'));
 const PDFEditor = lazy(() => import('./pages/PDFEditor'));
@@ -74,7 +73,7 @@ const APP_ROUTES = [
   { path: '/pdf-reorder', element: <PDFReorder /> },
   { path: '/pdf-protect', element: <PDFProtect /> },
   { path: '/pdf-delete', element: <PDFDelete /> },
-  { path: '/pdf-to-flashcards', element: <StudyDeckMaker /> },
+
   { path: '/batch-processing', element: <BatchProcessing /> },
   { path: '/pdf-editor', element: <PDFEditor /> },
   { path: '/word-to-pdf', element: <WordToPDF /> },
