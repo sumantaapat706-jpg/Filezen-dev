@@ -8,7 +8,7 @@ import Home from './pages/Home';
 import Converters from './pages/Converters';
 import ConverterCategory from './pages/ConverterCategory';
 import ConverterPage from './pages/ConverterPage';
-import PdftoFlashcards from './pages/PdftoFlashcards';
+import PdftoFlashcards from './pages/PdfToFlashcards';
 import './App.css';
 
 const WordToPDF = lazy(() => import('./pages/WordToPDF'));
@@ -89,7 +89,7 @@ export default function App() {
               <Route path="/pdf-reorder" element={<PDFReorder />} />
               <Route path="/pdf-protect" element={<PDFProtect />} />
               <Route path="/pdf-delete" element={<PDFDelete />} />
-              <Route path="/pdf-to-flashcards" element={<PdftoFlashcards />} />
+              <Route path="/pdf-to-flashcards" element={<PdfToFlashcards />} />
 
               {/* Stage 3 Routes */}
               <Route path="/batch-processing" element={<BatchProcessing />} />
